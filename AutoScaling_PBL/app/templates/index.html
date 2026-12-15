@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Scaling Cloud Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 25px 6%;
+        }
+
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .details {
+            margin-top: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 2;
+        }
+
+        .details h2 {
+            margin-bottom: 10px;
+        }
+
+        .refresh {
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .refresh:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Auto Scaling Cloud Dashboard</h1>
+        <p>Implementation of Auto Scaling in Cloud Environment</p>
+    </header>
+
+    <div class="container">
+
+        <div class="status">
+            ● Application Status: <span id="status">Checking...</span>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>CPU Utilization</h3>
+                <div class="value" id="cpu">--%</div>
+            </div>
+
+            <div class="card">
+                <h3>Memory Utilization</h3>
+                <div class="value" id="memory">--%</div>
+            </div>
+
+            <div class="card">
+                <h3>Application Instance</h3>
+                <div class="value" id="hostname" style="font-size:19px">
+                    Loading...
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Application Uptime</h3>
+                <div class="value" id="uptime">--</div>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h2>System Information</h2>
+
+            <p><strong>Application:</strong> Auto Scaling Cloud Application</p>
+            <p><strong>Instance / Pod:</strong> <span id="pod">Loading...</span></p>
+            <p><strong>Last Updated:</strong> <span id="timestamp">--</span></p>
+            <p><strong>Scaling Management:</strong> Kubernetes HPA (to be configured)</p>
+
+            <button class="refresh" onclick="loadStatus()">
+                Refresh Monitoring Data
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        Cloud Computing PBL | Auto Scaling Project
+    </footer>
+
+    <script>
+        async function loadStatus() {
+            try {
+                const response = await fetch("/api/status");
+                if (!response.ok) {
+                    throw new Error("Status request failed");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("status").textContent = data.status;
+                document.getElementById("cpu").textContent =
+                    data.cpu_usage.toFixed(1) + "%";
+
+                document.getElementById("memory").textContent =
+                    data.memory_usage.toFixed(1) + "%";
+
+                document.getElementById("hostname").textContent =
+                    data.hostname;
+
+                document.getElementById("pod").textContent =
+                    data.pod_name;
+
+                document.getElementById("uptime").textContent =
+                    Math.floor(data.uptime) + " sec";
+
+                document.getElementById("timestamp").textContent =
+                    data.timestamp;
+
+            } catch (error) {
+                document.getElementById("status").textContent =
+                    "Connection Error";
+            }
+        }
+
+        loadStatus();
+        setInterval(loadStatus, 3000);
+    </script>
+
+</body>
+
+</html>

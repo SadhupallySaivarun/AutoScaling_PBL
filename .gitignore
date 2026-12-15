@@ -1,0 +1,4 @@
+AutoScaling_PBL/venv/
+__pycache__/
+*.py[cod]
+.env

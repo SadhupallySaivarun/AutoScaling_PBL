@@ -1,0 +1,17 @@
+docker --version
+minikube status
+kubectl get nodes
+kubectl get deployments
+kubectl get services
+kubectl get pods -o wide
+kubectl get hpa
+kubectl describe hpa autoscaling-app-hpa
+kubectl top nodes
+kubectl top pods
+kubectl get pods -n kube-system
+kubectl get all
+
+
+Next time you want to demonstrate your project, start Docker Desktop, then run:
+minikube start --driver=docker --cpus=2 --memory=3072
+
